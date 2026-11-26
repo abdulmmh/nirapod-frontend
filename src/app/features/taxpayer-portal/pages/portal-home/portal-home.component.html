@@ -18,8 +18,8 @@
       <p class="tin" *ngIf="taxpayer?.tinNumber">
         TIN: {{ taxpayer!.tinNumber }}
       </p>
-      <p class="tin pending" *ngIf="!taxpayer?.tinNumber">
-        TIN: Pending approval
+      <p class="tin pending" *ngIf="taxpayer && !taxpayer.tinNumber">
+        TIN: Not issued
       </p>
     </div>
   </div>
@@ -115,15 +115,6 @@
       <span class="menu-label">{{ item.label }}</span>
       <span class="menu-arrow">→</span>
     </a>
-  </div>
-
-  <!-- Coming Soon -->
-  <div class="coming-soon">
-    <div class="coming-soon-icon">🚧</div>
-    <div class="coming-soon-text">
-      <strong>Tax summary & compliance details</strong>
-      <span>Coming soon — full dashboard under development</span>
-    </div>
   </div>
 
 </div>

@@ -22,33 +22,33 @@
       <span class="nav-title">National VAT & Tax Management System</span>
     </div>
 
-    <div class="nav-right">
-      <!-- User Menu -->
-      <div class="user-menu" 
-           (click)="toggleDropdown()" 
-           [class.open]="showDropdown">
+    <div class="user-menu" (keydown.escape)="showDropdown = false; accountButton.focus()">
+      <button #accountButton class="user-trigger" type="button" (click)="toggleDropdown()"
+              [attr.aria-label]="'Account menu for ' + currentUser?.fullName"
+              [attr.aria-expanded]="showDropdown">
 
-        <div class="user-avatar-ring">
+        <span class="user-avatar-ring" aria-hidden="true">
           <img *ngIf="currentUser?.photoUrl"
                [src]="photoUrl" 
-               class="user-photo"/>
-          <div *ngIf="!currentUser?.photoUrl" class="user-monogram">
+               class="user-photo" alt=""/>
+          <span *ngIf="!currentUser?.photoUrl" class="user-monogram">
             {{ currentUser?.fullName?.charAt(0) | uppercase }}
-          </div>
-          <div class="online-dot"></div>
-        </div>
+          </span>
+          <span class="online-dot"></span>
+        </span>
 
-        <div class="user-meta">
+        <span class="user-meta">
           <span class="user-name">{{ currentUser?.fullName }}</span>
           <span class="user-role">{{ currentUser?.taxpayerType }}</span>
-        </div>
+        </span>
 
-        <div class="chevron" [class.flipped]="showDropdown">
+        <span class="chevron" [class.flipped]="showDropdown" aria-hidden="true">
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
             <path d="M2 4L6 8L10 4" stroke="rgba(255,255,255,0.7)" 
                   stroke-width="1.5" stroke-linecap="round"/>
           </svg>
-        </div>
+        </span>
+      </button>
 
         <!-- Dropdown -->
         <div class="user-dropdown" *ngIf="showDropdown" (click)="$event.stopPropagation()">
@@ -92,7 +92,6 @@
             </button>
           </div>
         </div>
-      </div>
     </div>
   </header>
 

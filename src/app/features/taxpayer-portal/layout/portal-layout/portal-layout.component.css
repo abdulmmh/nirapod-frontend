@@ -1,5 +1,6 @@
 /* ── Shell ─────────────────────────────────────────────── */
 .portal-shell {
+  --portal-gutter: clamp(12px, 3vw, 28px);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -9,12 +10,13 @@
 
 /* ── Top Nav ────────────────────────────────────────────── */
 .portal-nav {
-  height: 64px;
+  min-height: 64px;
   background: linear-gradient(135deg, #1a7a4a 0%, #156b3f 50%, #0f5530 100%);
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 16px;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 28px;
+  padding: 6px var(--portal-gutter);
   position: sticky;
   top: 0;
   z-index: 200;
@@ -28,7 +30,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .brand-emblem {
@@ -38,6 +40,7 @@
 }
 
 .brand-text {
+  min-width: 0;
   display: flex;
   flex-direction: column;
 }
@@ -59,9 +62,7 @@
 
 /* Center title */
 .nav-center {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  text-align: center;
 }
 
 .nav-title {
@@ -72,29 +73,32 @@
   white-space: nowrap;
 }
 
-/* Right side */
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-shrink: 0;
-}
-
 /* User Menu */
 .user-menu {
+  position: relative;
+  justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.user-trigger {
   display: flex;
   align-items: center;
   gap: 10px;
+  max-width: 100%;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  text-align: start;
   padding: 6px 10px 6px 6px;
   border-radius: 40px;
   cursor: pointer;
   transition: background 0.2s;
-  position: relative;
   user-select: none;
 }
 
-.user-menu:hover,
-.user-menu.open {
+.user-trigger:hover,
+.user-trigger[aria-expanded="true"] {
   background: rgba(255, 255, 255, 0.12);
 }
 
@@ -143,6 +147,14 @@
 .user-meta {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+.user-name,
+.user-role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .user-name {
@@ -172,7 +184,7 @@
   position: absolute;
   top: calc(100% + 10px);
   right: 0;
-  width: 280px;
+  width: min(280px, calc(100vw - 2 * var(--portal-gutter)));
   background: #fff;
   border-radius: 16px;
   box-shadow:
@@ -341,18 +353,21 @@
 .portal-container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 var(--portal-gutter);
 }
 
 /* ── Footer ─────────────────────────────────────────────── */
 .portal-footer {
-  height: 44px;
+  min-height: 44px;
+  padding: 8px var(--portal-gutter);
   background: #fff;
   border-top: 1px solid #eee;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  text-align: center;
   font-size: 12px;
   color: #aaa;
 }
@@ -364,7 +379,7 @@
 .portal-breadcrumb {
   background: #f8f9fa;
   border-bottom: 1px solid #eee;
-  padding: 8px 28px;
+  padding: 8px var(--portal-gutter);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -391,4 +406,30 @@
 .breadcrumb-current {
   color: #666;
   font-weight: 400;
+}
+
+@media (max-width: 52em) {
+  .portal-nav {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .nav-center {
+    display: none;
+  }
+}
+
+@media (max-width: 34em) {
+  .brand-sub {
+    display: none;
+  }
+
+  .portal-main {
+    padding: 16px 0;
+  }
+}
+
+@media (max-width: 26em) {
+  .user-meta {
+    display: none;
+  }
 }

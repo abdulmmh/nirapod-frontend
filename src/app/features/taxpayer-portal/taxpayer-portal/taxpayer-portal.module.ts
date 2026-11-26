@@ -4,6 +4,7 @@ import { RouterModule } from '@angular/router';
 
 import { TaxpayerPortalRoutingModule } from './taxpayer-portal-routing.module';
 import { PortalHomeComponent } from '../pages/portal-home/portal-home.component';
+import { PortalTinComponent } from '../pages/portal-tin/portal-tin.component';
 import { PortalLayoutComponent } from '../layout/portal-layout/portal-layout.component';
 import { PortalItrComponent } from '../pages/portal-itr/portal-itr.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -18,6 +19,7 @@ import { SharedModule } from '../../../shared/shared.module';
 @NgModule({
   declarations: [
     PortalHomeComponent,
+    PortalTinComponent,
     PortalLayoutComponent,
     PortalItrComponent,
     PortalApplicationStatusComponent,

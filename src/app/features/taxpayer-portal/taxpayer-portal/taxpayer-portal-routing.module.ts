@@ -2,6 +2,9 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { PortalLayoutComponent } from '../layout/portal-layout/portal-layout.component';
 import { PortalHomeComponent } from '../pages/portal-home/portal-home.component';
+import { PortalTinComponent } from '../pages/portal-tin/portal-tin.component';
+import { AuthGuard } from '../../../core/guards/auth.guard';
+import { Role } from '../../../core/constants/roles.constants';
 import { PortalItrComponent } from '../pages/portal-itr/portal-itr.component';
 import { PortalApplicationStatusComponent } from '../pages/portal-application-status/portal-application-status.component';
 import { PortalAuditDetailComponent } from '../pages/portal-audit-detail/portal-audit-detail.component';
@@ -39,11 +42,13 @@ const routes: Routes = [
       },
       {
         path: 'tin',
-        loadChildren: () =>
-          import('../../../features/tin-management/tin/tin.module').then(
-            (m) => m.TinModule,
-          ),
+        component: PortalTinComponent,
+        canActivate: [AuthGuard],
+        data: { roles: [Role.TAXPAYER] },
       },
+      { path: 'tin/view/:id', redirectTo: 'tin', pathMatch: 'full' },
+      { path: 'tin/create', redirectTo: 'tin', pathMatch: 'full' },
+      { path: 'tin/edit/:id', redirectTo: 'tin', pathMatch: 'full' },
       {
         path: 'payments',
         loadChildren: () =>

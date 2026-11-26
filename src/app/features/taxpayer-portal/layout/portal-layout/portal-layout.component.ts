@@ -41,7 +41,7 @@ export class PortalLayoutComponent {
   private getPageTitle(url: string): string {
     if (url === '/my-portal') return '';
     if (url.includes('/businesses')) return 'Business Registration';
-    if (url.includes('/tin')) return 'TIN Management';
+    if (url.includes('/tin')) return 'My TIN';
     if (url.includes('/itr')) return 'Income Tax Returns';
     if (url.includes('/payments')) return 'Payments';
     if (url.includes('/notices')) return 'Notices';

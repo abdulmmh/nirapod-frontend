@@ -1,0 +1,27 @@
+<section class="tin-panel" aria-labelledby="my-tin">
+  <h1 id="my-tin">My TIN</h1>
+  <p *ngIf="state === 'loading'" role="status">Loading your TIN…</p>
+  <ng-container *ngIf="state === 'empty'">
+    <h2>No TIN issued yet</h2>
+    <p>Your Taxpayer Identification Number and certificate will appear here when your tax office issues them.</p>
+  </ng-container>
+  <ng-container *ngIf="state === 'error'">
+    <p role="alert">We couldn't load your TIN record.</p>
+    <button type="button" (click)="load()">Retry</button>
+  </ng-container>
+  <ng-container *ngIf="tin as record">
+    <h2>{{ record.tinNumber }}</h2>
+    <dl>
+      <div><dt>Taxpayer</dt><dd>{{ record.taxpayerName }}</dd></div>
+      <div><dt>Status</dt><dd>{{ record.status }}</dd></div>
+      <div *ngIf="record.tinCategory"><dt>Category</dt><dd>{{ record.tinCategory }}</dd></div>
+      <div *ngIf="record.issuedDate"><dt>Issue date</dt><dd>{{ record.issuedDate | date:'mediumDate' }}</dd></div>
+      <div *ngIf="record.taxZone"><dt>Tax zone</dt><dd>{{ record.taxZone }}</dd></div>
+      <div *ngIf="record.taxCircle"><dt>Tax circle</dt><dd>{{ record.taxCircle }}</dd></div>
+    </dl>
+    <button type="button" (click)="download(record)" [disabled]="downloading">
+      {{ downloading ? 'Downloading…' : 'Download certificate (PDF)' }}
+    </button>
+    <p *ngIf="downloadFailed" role="alert">The certificate could not be downloaded. Please try again.</p>
+  </ng-container>
+</section>
