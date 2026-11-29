@@ -4,7 +4,7 @@ An independent Angular web application for officers and taxpayers, backed by a s
 
 ## Try the demo
 
-After deployment, put the live HTTPS URL and the public demo-account password here. The backend's opt-in demo profile creates officer@nirapod.example, taxpayer@nirapod.example and taxpayer2@nirapod.example. Their initial password is the DEMO_PASSWORD supplied to the backend.
+After deployment, put the live HTTPS URL and the public demo-account password here. Quick Demo Login offers six staff accounts and three taxpayer accounts. Select an account to see a task to try. Paper Trader has linked business, tax, payment and audit records. The backend's opt-in demo profile creates these accounts with the initial password supplied in DEMO_PASSWORD.
 
 1. Open an officer session and create a notice for Demo Taxpayer One.
 2. Open a private browser session, log in as that taxpayer and reply.

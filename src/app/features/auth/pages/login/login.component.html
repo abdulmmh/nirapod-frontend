@@ -122,6 +122,9 @@
             {{ acc.label }}
           </button>
         </div>
+        <p class="demo-hint" *ngIf="selectedDemoTask as task" aria-live="polite">
+          <strong>{{ task }}</strong>
+        </p>
         <p class="demo-hint">
           <i class="bi bi-info-circle"></i>
           {{ demoPassword ? 'Choose an account above, then press Sign In.' : 'Choose an account and enter the demo password from the project README.' }}
