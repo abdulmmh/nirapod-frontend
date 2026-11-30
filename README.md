@@ -1,12 +1,12 @@
-# Nirapod — VAT & Tax Workflow Demo
+# Nirapod — VAT & Tax Services
 
 An independent Angular web application for officers and taxpayers, backed by a shared Spring Boot API and MySQL database. The portfolio walkthrough demonstrates a notice being issued, answered and reviewed across two sessions.
 
 ## Try the demo
 
-After deployment, put the live HTTPS URL and the public demo-account password here. Quick Demo Login offers six staff accounts and three taxpayer accounts. Select an account to see a task to try. Paper Trader has linked business, tax, payment and audit records. The backend's opt-in demo profile creates these accounts with the initial password supplied in DEMO_PASSWORD.
+After deployment, put the live HTTPS URL and the public demo-account password here. Quick sign in offers six staff accounts and three taxpayer accounts. Select an account to see a task to try. Paper Trader has linked business, tax, payment and audit records. The backend's opt-in demo profile creates these accounts with the initial password supplied in DEMO_PASSWORD.
 
-1. Open an officer session and create a notice for Demo Taxpayer One.
+1. Open an officer session and create a notice for Nadia Rahman.
 2. Open a private browser session, log in as that taxpayer and reply.
 3. Refresh the officer notice page and read the saved reply.
 4. Use Taxpayer Two to confirm that another person's profile, notice and private documents cannot be opened.

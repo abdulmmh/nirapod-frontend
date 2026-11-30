@@ -20,15 +20,15 @@ export class LoginComponent {
   demoMode = window.nirapodConfig?.demoMode ?? environment.production;
   demoPassword = window.nirapodConfig?.demoPassword || '';
   demoAccounts = [
-    { label: 'Super Admin', email: 'admin@nirapod.example', task: 'Open User Management and check the demo staff roles.' },
-    { label: 'Tax Commissioner', email: 'commissioner@nirapod.example', task: 'Review the filed appeal for Demo Paper Trader and inspect revenue reports.' },
+    { label: 'Super Admin', email: 'admin@nirapod.example', task: 'Open User Management and check staff roles.' },
+    { label: 'Tax Commissioner', email: 'commissioner@nirapod.example', task: 'Review the filed appeal for Farhan Kabir and inspect revenue reports.' },
     { label: 'Tax Officer', email: 'officer@nirapod.example', task: 'Review the assigned import AIT record and the pending payment.' },
-    { label: 'Supervisor', email: 'supervisor@nirapod.example', task: 'Review the proposed assessment in DEMO-AUD-REVIEW.' },
-    { label: 'Auditor', email: 'auditor@nirapod.example', task: 'Open DEMO-AUD-OPEN and follow up on the purchase query.' },
-    { label: 'Data Entry Operator', email: 'operator@nirapod.example', task: 'Open Demo Paper Traders and review its business registration.' },
-    { label: 'Taxpayer One', email: 'taxpayer@nirapod.example', task: 'Check your profile and TIN status before and after the Tax Officer issues your TIN.' },
-    { label: 'Taxpayer Two', email: 'taxpayer2@nirapod.example', task: 'Open your welcome notice and send a reply.' },
-    { label: 'Paper Trader', email: 'trader@nirapod.example', task: 'Review your draft VAT return, respond to the audit query and track your appeal.' },
+    { label: 'Supervisor', email: 'supervisor@nirapod.example', task: 'Review the proposed assessment in NRP-AUD-REVIEW.' },
+    { label: 'Auditor', email: 'auditor@nirapod.example', task: 'Open NRP-AUD-OPEN and follow up on the purchase query.' },
+    { label: 'Data Entry Operator', email: 'operator@nirapod.example', task: 'Open Shapla Paper Traders and review its business registration.' },
+    { label: 'Nadia Rahman', email: 'taxpayer@nirapod.example', task: 'Check your profile and TIN status before and after the Tax Officer issues your TIN.' },
+    { label: 'Tanvir Hasan', email: 'taxpayer2@nirapod.example', task: 'Open your welcome notice and send a reply.' },
+    { label: 'Farhan Kabir', email: 'trader@nirapod.example', task: 'Review your draft VAT return, respond to the audit query and track your appeal.' },
   ];
 
   constructor(
